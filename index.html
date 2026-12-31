@@ -4,40 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A New Year Surprise 💙</title>
+
+    <title>Happy New Year 2027 💙</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="stars"></div>
     <div id="fireworks"></div>
 
+    <!-- INTRODUCTION -->
     <header class="hero">
+
         <div class="heart">💙</div>
 
-        <p class="small-heading">A LITTLE SOMETHING FOR YOU</p>
+        <p class="small-heading">
+            A LITTLE SOMETHING FOR YOU
+        </p>
 
         <h1>Happy New Year 2027!</h1>
 
         <h2>For Leabels</h2>
 
         <p class="intro">
-            Before the year begins, I have something special for you.
+            Before the year begins, I have something special waiting for you.
         </p>
 
-        <button id="surpriseButton" onclick="showSurprise()">
-            💙 Open Your Surprise
+        <!-- COUNTDOWN -->
+        <div class="countdown-container">
+
+            <h3>COUNTDOWN TO 2027 ✨</h3>
+
+            <div id="countdown">
+
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+            <p id="countdownMessage">
+                Something special is coming... 💙
+            </p>
+
+        </div>
+
+        <!-- SURPRISE BUTTON -->
+        <button id="surpriseButton" onclick="showSurprise()" disabled>
+            🔒 Wait for New Year
         </button>
 
         <p id="lockMessage">
-            ✨ A little surprise is waiting for you...
+            💙 Your surprise unlocks at midnight!
         </p>
+
     </header>
 
+
+    <!-- SURPRISE CONTENT -->
     <main id="surprise" class="surprise hidden">
 
         <section class="welcome">
+
             <h2>Surprise! 💙</h2>
+
             <p>
                 I made this little corner of the internet just for you.
             </p>
@@ -45,9 +93,13 @@
             <div id="musicIndicator">
                 🎵 Your special song is waiting...
             </div>
+
         </section>
 
+
+        <!-- PHOTO GALLERY -->
         <section class="gallery-section">
+
             <h2>Our Little Memories 📸</h2>
 
             <p class="section-description">
@@ -76,7 +128,9 @@
                     <p>Memory No. 4 🦋</p>
                 </div>
 
+                <!-- EXTRA SPECIAL FIFTH PICTURE -->
                 <div class="photo-card special-photo">
+
                     <div class="special-label">
                         💙 THE MOST SPECIAL ONE 💙
                     </div>
@@ -84,12 +138,17 @@
                     <img src="images/picture5.jpg" alt="The most special picture">
 
                     <p>My Favorite Surprise 💙</p>
+
                 </div>
 
             </div>
+
         </section>
 
+
+        <!-- PERSONAL MESSAGE -->
         <section class="message-section">
+
             <div class="message-card">
 
                 <div class="message-heart">💙</div>
@@ -98,7 +157,7 @@
 
                 <p>
                     As this new year begins, I just want you to know
-                    that I'm so grateful to meet you!!
+                    that I'm grateful to have you in my life.
                 </p>
 
                 <p>
@@ -107,11 +166,11 @@
                 </p>
 
                 <h1 class="big-message">
-                    HAPYY NEW YEARSS!! LEABELS!
+                    I LIKE YOU SO MUCH.
                 </h1>
 
                 <h2 class="name-message">
-                    PENGE SPAGHETTI HA  💙
+                    I hope you know it, Leabels. 💙
                 </h2>
 
                 <p>
@@ -123,7 +182,9 @@
                 </div>
 
             </div>
+
         </section>
+
 
         <footer>
             Made with 💙 just for you.
@@ -131,9 +192,12 @@
 
     </main>
 
+
+    <!-- MUSIC -->
     <audio id="backgroundMusic" preload="auto">
         <source src="music/our-song.mp3" type="audio/mpeg">
     </audio>
+
 
     <script src="script.js"></script>
 

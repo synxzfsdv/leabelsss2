@@ -14,13 +14,15 @@ body {
     text-align: center;
 }
 
+/* INTRODUCTION */
+
 .hero {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 30px 20px;
+    padding: 40px 20px;
     position: relative;
     z-index: 2;
 }
@@ -40,7 +42,7 @@ body {
 
 .hero h1 {
     font-size: clamp(35px, 7vw, 65px);
-    color: #ffffff;
+    color: white;
     text-shadow: 0 0 15px #168cff, 0 0 35px #007bff;
     margin-bottom: 15px;
 }
@@ -54,8 +56,61 @@ body {
 .intro {
     color: #d6eaff;
     font-size: 17px;
-    margin-bottom: 35px;
+    margin-bottom: 20px;
 }
+
+/* COUNTDOWN */
+
+.countdown-container {
+    margin: 20px auto 30px;
+    padding: 25px;
+    width: 100%;
+    max-width: 550px;
+    background: rgba(0, 35, 85, 0.65);
+    border: 1px solid #168cff;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0, 140, 255, 0.4);
+}
+
+.countdown-container h3 {
+    font-size: 19px;
+    color: #8bd7ff;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+#countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.time-box {
+    background: rgba(0, 100, 200, 0.25);
+    border: 1px solid #258cff;
+    border-radius: 12px;
+    padding: 15px 5px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 12px #00aaff;
+}
+
+.time-box small {
+    color: #9bdcff;
+    font-size: 11px;
+}
+
+#countdownMessage {
+    margin-top: 20px;
+    color: #9bdcff;
+}
+
+/* BUTTON */
 
 button {
     background: linear-gradient(135deg, #007bff, #00c6ff);
@@ -70,15 +125,24 @@ button {
     transition: 0.3s;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     transform: scale(1.08);
     box-shadow: 0 0 35px #00c6ff;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 #lockMessage {
     margin-top: 25px;
     color: #a9dfff;
 }
+
+/* SURPRISE */
 
 .hidden {
     display: none !important;
@@ -110,6 +174,8 @@ button:hover {
     font-size: 14px;
     margin: 20px 0 50px;
 }
+
+/* GALLERY */
 
 .section-description {
     color: #c8dcff;
@@ -153,6 +219,8 @@ button:hover {
     margin-top: 15px;
 }
 
+/* SPECIAL FIFTH PHOTO */
+
 .special-photo {
     grid-column: 1 / -1;
     max-width: 750px;
@@ -175,6 +243,8 @@ button:hover {
     letter-spacing: 3px;
     margin-bottom: 15px;
 }
+
+/* MESSAGE */
 
 .message-section {
     margin: 80px auto 30px;
@@ -207,7 +277,7 @@ button:hover {
 }
 
 .big-message {
-    color: #ffffff;
+    color: white;
     font-size: clamp(27px, 5vw, 45px);
     margin: 35px 0 20px;
     text-shadow: 0 0 15px #008cff, 0 0 30px #007bff;
@@ -225,11 +295,15 @@ button:hover {
     margin-top: 30px;
 }
 
+/* FOOTER */
+
 footer {
     color: #8ab9e8;
     padding: 40px 10px;
     font-size: 14px;
 }
+
+/* BACKGROUND STARS */
 
 .stars {
     position: fixed;
@@ -245,6 +319,8 @@ footer {
     animation: starsMove 20s linear infinite;
 }
 
+/* FIREWORKS */
+
 .firework {
     position: fixed;
     width: 7px;
@@ -257,9 +333,16 @@ footer {
     animation: explode 1.5s ease-out forwards;
 }
 
+/* ANIMATIONS */
+
 @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
 }
 
 @keyframes fadeIn {
@@ -267,6 +350,7 @@ footer {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -277,14 +361,20 @@ footer {
     from {
         box-shadow: 0 0 15px #007bff;
     }
+
     to {
         box-shadow: 0 0 35px #00c6ff, 0 0 60px #007bff;
     }
 }
 
 @keyframes starsMove {
-    from { background-position: 0 0; }
-    to { background-position: 350px 200px; }
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 350px 200px;
+    }
 }
 
 @keyframes explode {
@@ -292,13 +382,17 @@ footer {
         transform: translate(0, 0) scale(1);
         opacity: 1;
     }
+
     to {
         transform: translate(var(--x), var(--y)) scale(0);
         opacity: 0;
     }
 }
 
+/* MOBILE RESPONSIVENESS */
+
 @media (max-width: 650px) {
+
     .gallery {
         grid-template-columns: 1fr;
     }
@@ -318,4 +412,16 @@ footer {
     .message-card {
         padding: 35px 20px;
     }
+}
+
+@media (max-width: 450px) {
+
+    .time-box span {
+        font-size: 23px;
+    }
+
+    .countdown-container {
+        padding: 15px;
+    }
+
 }
